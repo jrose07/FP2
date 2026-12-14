@@ -1,0 +1,4 @@
+treshold current: 3,5V
+
+working current: 6,5V
+
