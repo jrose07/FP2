@@ -5,23 +5,92 @@ In diesem Kapitel werden die Ergebnisse der in~\autoref{sec:Procedure} Durchfüh
 
 \subsection{Schwellenstrom der Laserdiode}
 
-Der Schwellenstrom, bei dem die Laserdiode anfängt zu lasen liegt $I_\T{Thr} = \qty{3.5(0.1)}{V}$ am Stromstärkenmessgerät. 
+Der Schwellenstrom, bei dem die Laserdiode anfängt zu lasen liegt bei $I_\T{Thr} = \qty{3.5(0.1)}{V}$ am Stromstärkenmessgerät. 
 Da das Stromstärkemessgerät hier eine Ausgabe in einer zur Stromstärke proportionalen Spannung hat und der Proportionalitätsfaktor unbekannt ist, wird die Stromstärke hier also in Volt angegeben. \\
 
 In~\autoref{fig:treshold} ist der Laserstrahl beim Schwellenstrom zu sehen, sowie  für Stromstärken unterhalb des Schwellenstroms. 
+Es ist zu erkennen, dass die Größe des Laserstrahls deutlich beim Schwellenstrom zunimmt.
 
 \begin{figure}[htbp]
     \centering
     \begin{subfigure}{0.48\textwidth}
-        \includegraphics[width=0.48\textwidth]{raw/treshold_signal3.jpg}
+        \includegraphics[width=\textwidth]{raw/treshold_signal3.jpg}
     \end{subfigure}
     \hfill
     \begin{subfigure}{0.48\textwidth}
-    \includegraphics[width=0.48\textwidth]{raw/treshold_laser2.jpg}
+    \includegraphics[width=\textwidth]{raw/treshold_laser2.jpg}
     \end{subfigure}
-    \caption{<caption>}\label{fig:treshold}
+    \caption{Lasertrahl beim Schwellenstrom (links) und für Stromstärken unterhalb des Schwellenstroms (rechts), abfotografiert von der CCTV-Kamera auf der IR-Karte.}\label{fig:treshold}
 \end{figure}
 
+\subsection{Absorptionspeaks von Rubidium}
 
+Bei der Messung der Absorptionspeaks wird mit einer Arbeitsstromstärke von $I_W = \qty{6.5(0.1)}{\volt}$ gearbeitet, um die herum gesweept wird. 
+Die angelegte Dreiecksspannung zum Sweepen, sowie das gemessene Signal am Photodetektor (einmal mit und ohne balancierter Messung) ist in~\autoref{fig:spannung} zu sehen.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \includegraphics[width=\textwidth]{raw/ALL0027/F0027TEK.JPG}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+    \includegraphics[width=\textwidth]{raw/ALL0025/F0025TEK.JPG}
+    \end{subfigure}
+    \caption{Dreiecksspannung zum Sweepen und Signal am einfachen Photodektor (links) und bei balancierter Messung (rechts). Aufgenommen am Oszilloskop.}
+    \label{fig:spannung}
+\end{figure}
+
+Der Signalverlauf bei balancierter Messung aus~\autoref{fig:spannung} wird dazu genutzt um die Absorptionspeaks genauer zu untersuchen. 
+Um die Peaks zu finden, wird \textit{find\_peaks} aus dem Python-Paket \textit{scipy}~\cite{scipy} verwendet und der genauere Signalverlauf mit eingezeichneten Peaks ist in~\autoref{fig:peak_übersicht} zu sehen.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{content/plots/ubersicht.pdf}
+    \caption{Aufgenommenes Absorptionsspektrum von Rubidium mit eingezeichneten Absorptionspeaks.}
+    \label{fig:peak_übersicht}
+\end{figure}
+
+Um die Anteile der $\mathrm{Rb}^{85}$ und $\mathrm{Rb}^{87}$ Isotope in dem Rubidium-Behältnis herauszufinden, werden die Peaks aus~\autoref{fig:peak_übersicht} von links nach rechts durchnummeriert und im Vergleich mit dem theoretisch vorhergesagten Absorptionsspektrum aus \textbf{REF ZU ABSORPTIONSSPEKTRUM RUBIDIUM} den beiden Isotopen zugeordnet. 
+Peak 1 und 4 gehören demnach zu $\mathrm{Rb}^{87}$ und Peak 2 und 3 zu $\mathrm{Rb}^{85}$.
+
+Es wird angenommen, dass die Höhe der Absorptionspeaks proportional zu der Menge an den jeweiligen Isotopen im Gasgemisch ist und um diese Höhen möglichst genau zu bestimmen, wird durch jeden Peak ein Gauss-Fit der Form 
+\begin{align}
+    f(x) = \frac{A}{\sigma \sqrt{2\pi}} \exp\left({-\frac{1}{2} \frac{(x-\mu)^2}{\sigma^2}}\right) + D~\label{eq:gaussfit}
+\end{align}
+gelegt.
+Dazu wird die Funktion \textit{curve\_fit} von \textit{scipy}~\cite{scipy} verwendet. 
+
+Die gefitteten Plots, sowie die dabei erhaltenen Fitparameter sind in~\autoref{fig:peaks_fit} und~\autoref{tab:fitparams} zu sehen. \\
+
+\begin{figure}[htbp]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+    \includegraphics[width=\textwidth]{content/plots/Peak1.pdf}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.48\textwidth}
+    \includegraphics[width=\textwidth]{content/plots/Peak2.pdf}
+    \end{subfigure}
+    \vfill
+    \begin{subfigure}{0.48\textwidth}
+    \includegraphics[width=\textwidth]{content/plots/Peak3.pdf}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.48\textwidth}
+    \includegraphics[width=\textwidth]{content/plots/Peak4.pdf}
+    \end{subfigure}
+    \caption{Aufgenommenes Absorptionsspektrum mit Zoom an die vier Absorptionspeaks von Rubidium mit zusätzlichem Gauss-Fit.}
+    \label{fig:peaks_fit}
+\end{figure}
+
+\input{content/tables/fitparams.tex}
+
+Die jeweiligen Isotopenanteile können nun anhand der Verhältnisse zwischen den Fitparametern $A$ und $\sigma$ der jeweiligen Peaks bestimmt werden. 
+Es ergeben sich die Anteile
+\begin{align}
+    n_\T{Rb85} = \frac{\tilde{A}_2 + \tilde{A}_3}{A_\T{tot}} = \qty{74(9)}{\percent} \\
+    n_\T{Rb87} = \frac{\tilde{A}_1 + \tilde{A}_4}{A_\T{tot}} = \qty{25(9)}{\percent}
+\end{align}
+mit den Definitionen $\tilde{A}_i = A_i / \sigma_i$ und $A_\T{tot} = \sum_{i=1}^4 \tilde{A}_i$.
 
 \clearpage

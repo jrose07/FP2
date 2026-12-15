@@ -1,11 +1,34 @@
 \section{Diskussion}
 \label{sec:Discussion}
 
-For the calculation of the relative experimental error, the formula
+Zur Bestimmung der relativen Abweichung der Messgrößen $x$ wird die Formel
 \begin{equation}
     \Delta x =   \frac{ \left| x_{exp} - x_{theo} \right|   }{x_{theo}} \, ,
     \label{eq:abweichung}
 \end{equation}
-is being used.
+verwendet.
+
+\subsection{Bestimmung der Rubidiumisotopenanteile}
+
+Die experimentell bestimmten Isotopenanteile 
+\begin{align}
+    n_\T{Rb85}^{(\text{exp})} &= \qty{74(9)}{\percent} \; , &  n_\T{Rb87}^{(\text{exp})} &= \qty{25(9)}{\percent}
+\end{align}
+weichen von den theoretischen Werten 
+\begin{align}
+    n_\T{Rb85}^{(\text{theo})} &= \qty{72}{\percent} \; , &  n_\T{Rb87}^{(\text{theo})} &= \qty{28}{\percent}\text{~\cite{Durchfuhrung}}
+\end{align}
+um 
+\begin{align}
+        \Delta n_\T{Rb85} &= \qty{3(12)}{\percent} & \text{und} & & \Delta n_\T{Rb87} &= \qty{8(32)}{\percent} \, ,
+\end{align}
+ab.
+
+Die theoretisch vorhergesagten Werte liegen also im Fehlerinterval, was auf eine gute Messung hindeutet.
+
+Dies ist im Rahmen der bei der Durchführung besonders bei Einstellung der balancierten Detektion erstaunlich, da dort wie in~\autoref{fig:spannung} zu sehen keine perfekte Unterdrückung von Rauschen erziehlt wurde und gleichzeitig noch leicht die durch die Dreiecksspannung geformte Intensitätsänderung zu sehen ist. 
+Dieser Fehler wurde demnach ausreichend durch die Implementierung des Offsets $D$ in dem Gauß-Fit~\eqref{eq:gaussfit} kompensiert, da somit nur die Höhe des Peaks im Verhältnis zu einem lokalen Untergrund um den Peak zur Auswertung verwendet wurde. 
+
+
 
 \clearpage
