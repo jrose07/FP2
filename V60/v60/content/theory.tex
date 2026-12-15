@@ -38,14 +38,87 @@ Dadurch haben die Atomrümpfe nun jeweils entweder ein Elektron mehr oder wenige
 Dadurch ensteht innerhalb des Halbleiters eine Raumladungszone mit eingebautem Feld. 
 Durch dieses Feld entsteht eine Sperrichtung innerhalb des halbleiters.
 
-\subsection{Laserprinzip}
 
-Der Laser beruht auf drei Prozesse welche in dem Halbleiter geschehen. 
-Zum einen von der Absorption von einem Photon, welches ein Elektron von der Energie $E_1$ auf die Energie $E_2$ hebt.
-Die Stimulierte Emission, wobei ein Photon ein Elektron von $E_2$ auf $E_1$ bringt. 
-Und die sponaten emission wobei das Elektron von der Energie $E_2$ zurrück auf $E_1$ fällt.
-Der hierfür wichtigste Prozess ist, der der Stimulierten Emission, da dabei eine exakte Kopie des Photos entsteht welches die Emission auslößt. 
-Das Zweite Photon besitzt also die selbe Mode, Phase, Richtung und Polarisation wie das Ursprungs Photon.
+\subsection{Laserprinzip}
+\label{sec:laserprinzip}
+
+Der Laser beruht auf drei Wechselwirkungsprozessen zwischen Licht und Materie
+\cite{demtroeder2018}. Zum einen die Absorption, bei der ein Photon ein Elektron von der
+Energie $E_1$ auf die Energie $E_2$ hebt. Die spontane Emission, wobei das Elektron ohne
+äußeren Einfluss von $E_2$ auf $E_1$ zurückfällt und ein Photon in zufälliger Richtung
+aussendet. Und die stimulierte Emission, wobei ein einfallendes Photon ein Elektron von
+$E_2$ auf $E_1$ bringt. Der hierfür wichtigste Prozess ist die stimulierte Emission, da
+dabei eine exakte Kopie des Photons entsteht, welches die Emission auslöst. Das zweite
+Photon besitzt also dieselbe Mode, Phase, Richtung und Polarisation wie das Ursprungsphoton.
+
+Damit die stimulierte Emission gegenüber der Absorption überwiegt, müssen sich mehr
+Elektronen im oberen als im unteren Zustand befinden. Diese Besetzungsinversion ist in einem
+Zwei-Niveau-System nicht erreichbar, da Absorption und stimulierte Emission gleich
+wahrscheinlich sind und höchstens Gleichbesetzung entsteht. Im Halbleiter wird die
+Inversion stattdessen durch den Strom in Durchlassrichtung erzeugt, welcher Elektronen ins
+Leitungsband und Löcher ins Valenzband injiziert \cite{eichler2018}.
+
+Das Licht wird zwischen den Spiegeln des Resonators hin- und hergeworfen und bei jedem
+Durchgang verstärkt. Der Laser setzt ein, sobald der Gewinn $g$ nach einem Umlauf die
+Verluste ausgleicht:
+\begin{equation}
+  R_1 R_2\, e^{2(g - \alpha_{\mathrm{i}})L} = 1 \, ,
+  \label{eq:schwelle}
+\end{equation}
+mit den Reflektivitäten $R_{1,2}$, den internen Verlusten $\alpha_{\mathrm{i}}$ und der
+Resonatorlänge $L$. Unterhalb des zugehörigen Schwellstroms $I_{\mathrm{th}}$ leuchtet die
+Diode inkohärent wie eine LED, oberhalb steigt die Laserleistung linear mit dem Strom an.
+
+Eine Mode beschreibt die Eigenlösung der Wellengleichung mit den Randbedingungen des
+Resonators, somit beschreibt sie das Feldmuster, welches sich nach einem Umlauf
+reproduziert. Für die longitudinalen Moden muss ein Vielfaches der halben Wellenlänge in den
+Resonator passen, woraus die erlaubten Frequenzen
+\begin{equation}
+  \nu_q = q\,\frac{c}{2nL} \, , \qquad q \in \mathbb{N}
+  \label{eq:moden}
+\end{equation}
+mit dem Abstand $\Delta\nu = c/2nL$ folgen. Der Laser emittiert auf der Mode mit dem
+höchsten Gewinn.
+
+Durch die stimulierte Emission entsteht kohärentes Licht, welches über die Kohärenzlänge
+$l_{\mathrm{c}} = c/\Delta\nu$ eine feste Phasenbeziehung behält. Für die freilaufende Diode
+mit $\Delta\nu \approx \SI{50}{\mega\hertz}$ sind dies etwa $\SI{6}{\metre}$, mit dem Gitter
+des äußeren Resonators über $\SI{300}{\metre}$ \cite{teachspin}. Als Nachweis der
+Kohärenz zeigt sich ab der Laserschwelle ein Speckle-Muster, da das an einer rauen
+Oberfläche gestreute Licht zufällig interferiert.
+
+\subsection{Diodenlaser}
+
+Ein Diodenlaser besetht aus einer doppelhetorostrucktur welche aus einer aktiven Schicht zwischen Mantelschichten besteht. 
+Die aktive schicht hält die Ladungsträger fest und bündelt diese zu einem strahl indem der Brechungsindex von dieser zu der Mantelschichten so gewählt ist, 
+dass die Strahlen über totalreflexion wie bei einem Glasfaserkabel im inneren gehalten werden. 
+Am ende des Chips befindet sich an jedem Ende Spiegel, welche auf der einen Seit $100\%$ Reflektiert und auf der anderen Seite der Andere Spiegel $15\%$ Reflektiert. 
+Dadurch entsteht der innere Resonator. 
+Dazu ist Relevant, dass diese öffnung sehr klein ist und deswegen der Strahl gebeugt wird, weswegen nach dem Ausgang eine Kollimationslinse nötig ist. \\
+
+Die Wellenlänge wird durch die Bandlücke der Aktivenschicht bestimmt. 
+Dazu wird die Wellenlänge aber auch durch den Strom und die Temperatur verschoben, wobei die beiden Werte sich auch gegenseitig beeinflussen. 
+Dabei verschieben sich sowohl die Bandlücke als auch die Moden des inneren Resonators, allerdings unterschiedlich schnell.
+Diese änderung ist aber nicht kontinuierlich, da der effekt des Mode-hoppigns auftritt welcher in \autoref{sec:mod} genuaer erkläutert wird. 
+Es ergibt sich für die Temperatur und den Strom die Abhängigkeit wie in \autoref{fig:T/I} zu sehen ist.\\
+
+Aus der Beschriebenen Linse kommt aber immer noch eine größere Bandbreite an Frequenzen durch. 
+Um diese zu Filtern und nur die gewollte Wellenlänge zu verstärken, dies geschieht über ein Gitter in Littrow-Anordnung, 
+welches zusammen mit der Rückseite des Chips den äußeren Resonator bildet. 
+Diese beinhaltet eine Reflexionsgitter, welches schräg hinter die Linse platziert wird. 
+Es wird so ausgerechnet, dass die erste Beugungsordnung genau zurrückreflektiert wird, wobei dies nur für genau eine Wellelänge nach 
+\begin{equation}
+  \lambda = 2 d \sin(\theta)
+\end{equation}
+gilt. 
+Somit wird nur diese Wellenlänge zurrück in den Chip gespeist und dort bevorzugt vertsärkt. 
+Die 0. Ordnung ist der einfache Spiegelreflex welcher einfach der Nutzstrahl ist der als Laser anschließend genutzt wird. 
+Die Wellenlänge wird druch den eingestellten Winkel gewählt. \\
+
+\subsection{Mode Hopping}
+\label{sec:mod}
+
+
 
 \subsection{Error Calculation}
 % Error Calculation
