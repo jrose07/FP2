@@ -1,4 +1,79 @@
-\section{Experimental Setup and Procedure}
+\section{Aufbau und Durchführung}
 \label{sec:Procedure}
 
+Die Funktionsweise des Diodenlasers wird im Folgenden in drei Schritten untersucht.
+Zuerst wird die Laserschwelle untersucht, also die Stromschwelle, ab welcher der Laser kohärentes Licht erzeugt.
+Anschließend wird die erzeugte Wellenlänge so durchgestimmt, dass die Rubidium-Atome fluoreszieren.
+Darauf aufbauend wird das Absorptionsspektrum der Rubidium-Atome aufgenommen.
+Im Folgenden werden diese drei Schritte behandelt, wobei zu Beginn der generelle Aufbau des Versuchs erläutert wird.
+\subsection{Aufbau}
+
+Der Versuchsaufbau besteht zu Beginn aus dem in der Theorie beschriebenen Diodenlaser, der auf den Gitterspiegel gerichtet ist, was in \autoref{fig:laser_head} zu sehen ist.
+Diese sind über verstellbare Schrauben miteinander verbunden, um den Winkel des Gitters und damit die gewählte Wellenlänge zu ändern.
+Darauf folgt ein für manche Versuchsschritte optionaler Filter, welcher bei Bedarf die Intensität des Lasers vermindert,
+damit bei der Messung des Absorptionsspektrums die Rubidium-Atome nicht in Sättigung geraten.
+Hinter diesem ist ein Strahlteiler angebracht, welcher den Strahl zu gleichen Teilen hindurchlässt und auf eine Photodiode reflektiert.
+Das ist in \autoref{fig:setup} zu sehen.
+Hinter dem Strahlteiler befindet sich die Zelle, in welcher sich die Rubidium-Atome befinden.
+Durch diese geht der Laser hindurch und trifft dahinter ebenfalls auf eine Photodiode.
+Neben der Zelle mit den Rubidium-Atomen befindet sich eine CCD-Kamera, welche auch Infrarotlicht sehen kann.
+Dies ist nötig, da der Laser im Infrarotbereich um $\SI{780}{nm}$ Licht emittiert.
+Die Signale der Photodioden sind an eine Differenzschaltung angeschlossen,
+welche die Signale voneinander abzieht, wobei die Verstärkung bzw.\ Abschwächung der beiden Eingänge einstellbar ist.
+Dies ist für das in \autoref{sec:abs} erklärte Vorgehen wichtig.
+Das daraus resultierende Signal wird in ein Oszilloskop geleitet.
+Des Weiteren ist am Gitter ein Piezo angebracht, welcher über einen Rampengenerator mit einer Dreiecksspannung angesteuert wird,
+wodurch der Gitterwinkel periodisch verändert und die Frequenz durchgestimmt wird.
+Der Rampengenerator kann alternativ an den Modulationseingang des Laserstroms angeschlossen werden, wodurch der Strom periodisch moduliert wird.
+Bei der Stromversorgung sei hinzugefügt, dass nur die Spannung gemessen werden kann.
+Die beiden Größen sind aber in diesem Fall proportional zueinander und deswegen wird die Stromstärke auch in V angegeben.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.6\textwidth]{content/pics/laser_head.png}
+  \caption{Skizze des Laserkopfes mit Diode, Linse, Piezo und Gitter \cite{anleitungV60}.}
+  \label{fig:laser_head}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.9\textwidth]{content/pics/aufbau.png}
+  \caption{Schematischer Versuchsaufbau zur Absorptionsspektroskopie \cite{anleitungV60}.}
+  \label{fig:setup}
+\end{figure}
+
+
+\subsection{Laserschwellenstrom}
+
+Zu Beginn wird eine Infrarotlicht-Karte in den Strahl gehalten, um den Strahl auch mit dem bloßen Auge sichtbar zu machen.
+Anschließend wird der Strom des Diodenlasers langsam erhöht.
+Eine Lichtausgabe ist sehr schnell sichtbar, wobei es sich hier nicht um kohärentes Licht handelt, sondern nur um Licht wie von einer normalen Diode, etwa einer LED.
+Der Strom wird so lange erhöht, bis ein großer Sprung in der Intensität sichtbar ist und das Speckle-Muster zu sehen ist.
+Rund um diesen Punkt wird vorsichtig in Schritten von $\SI{0.1}{V}$ erhöht, bis das Muster zu sehen ist.
+Der Wert, ab welchem dies der Fall ist, wird dann notiert.
+
+\subsection{Fluoreszenz der Rubidium-Atome}
+\label{sec:flur}
+Wenn der Laser kohärentes Licht abgibt, wird anschließend die Fluoreszenz der Rubidium-Atome gesucht.
+Dies wird getan, indem für größere Änderungen der Strom verändert wird, um die Wellenlänge des Lasers, wie in \autoref{fig:T/I} zu sehen ist, zu variieren.
+Sobald die Fluoreszenz in der Zelle auf dem Monitor zu sehen ist, werden der Strom und der Gitterwinkel so nachjustiert, dass sie stabil sichtbar bleibt.
+Hierbei sei erwähnt, dass der SIDE-Knopf, welcher den Gitterwinkel horizontal verstellt, sehr empfindlich ist und daher nur mit großer Vorsicht gedreht werden darf.
+
+
+\subsection{Absorptionsspektrum von Rubidium}
+\label{sec:abs}
+
+Das Absorptionsspektrum wird aufgenommen, indem mithilfe des Rampengenerators eine Serie an Messungen durchgeführt und mit dem Oszilloskop aufgenommen wird.
+Wenn also, wie in \autoref{sec:flur} beschrieben, die Fluoreszenz des Rubidiums erreicht ist,
+wird mithilfe des Rampengenerators eine Dreiecksspannung erzeugt, welche auf den Stromgenerator geleitet wird.
+Dies kann auch durchgeführt werden, indem die Dreiecksspannung auf den Piezocontroller geleitet wird, aber es hat sich für unseren Versuch ergeben,
+dass die Variation des Stroms bessere Ergebnisse liefert.
+Anschließend werden die Frequenz und die Amplitude der Dreiecksspannung variiert, um die bestmögliche Einstellung zu finden.
+Dazu wird der vom Rampengenerator erzeugte Triggerpuls in das Oszilloskop geleitet.
+Zunächst wird nur das Signal der Photodiode hinter der Zelle aufgenommen.
+Da durch die Strommodulation auch die Laserleistung variiert, wird anschließend das Signal der Referenzdiode über die Balance-Einstellung so abgezogen,
+dass ein möglichst flacher Untergrund entsteht.
+Die Daten des Oszilloskops werden jeweils auf einem USB-Stick gespeichert.
+
 \clearpage
+

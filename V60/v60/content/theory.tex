@@ -1,44 +1,69 @@
-\section{Theoretical Background}
+\section{Theoretische Grundlagen}
 \label{sec:Theory}
 
-Im folgenden werden die theoretischen Grundlagen, welche für den Versuch nötig sind, näher erläutert. 
+Im Folgenden werden die theoretischen Grundlagen, welche für den Versuch nötig sind, näher erläutert.
 
 \subsection{Halbleitergrundlagen}
 
-Festkörper können verschiedene in Isolatoren, Halbleiter und Leiter unterteilt werden. Halbleiter sind für diesen versuch entscheidend, weswegen diese im folgenden 
-näher beleuchtet werden. 
+Festkörper können in Isolatoren, Halbleiter und Leiter unterteilt werden. Halbleiter sind für diesen Versuch entscheidend, weswegen diese im Folgenden
+näher beleuchtet werden.
 
 \subsubsection*{Bändermodell}
 
-Das Bändermodell beschreibt die verschiedenen möglichen Zustände von Elektronen um ein Atom. 
-Genauer gesagt beschrieben sie, die überlappenden Atomorbitale. 
-Ein Band entsteht außerdem durch die Perodische anordnung im Gitter wodurch sich die selben Orbitale immer wieder wiederholen. 
-Ein Banddiagramm beschreibt auf der $x$-achse der Wellenvekotr bis zur ersten Brilloin Zone aufgetragen. 
-Die $y$-achse beschreibt die verschiedenen Energien auf welcher sich die elektronen aufhalten können. 
-Die Fermi Energie ist die enrgie bis bis welcher die verschiedenen Bänder gefüllt sind. 
-Das oberste noch vollständig gefüllte band wird Valenzband gennant und das erste nicht vollständig gefüllte Leitungsband. 
-Bei einem Leiter ist die Fermi-Energie im Leitungsband und somit ist das Leitungsband teilweise gefüllt. 
-Bei einem Isolator ist die Fermi energie zwischen dem Leitungs- und Valenzband die Bandlücke, also der abstand zwischen Leitungs- und Valenzband, ist groß, 
-typischerweise $E_\text G \ge \SI{4}{eV}$.
-Bei einem Halbleiter ist diese Bandlücke im gegensatz relativ kleine also einige eV groß. 
-Somit ist es möglich, dass elektronen vom Valenzband in das Leitungsband angeregt werden. 
-Diese anregung kann direkt oder indirekt sein. 
-Bei einem direkten Bandübergang wird das elektron nur in der Energie verschoben und ändert nicht seinen Wellenvektor, wie in \autoref{fig:dir} zu sehen ist. 
-Ein indirekter Bandübergang wird dadurch charakterisiert, 
-dass er in einem Bandschema nicht senkrecht ist, sondern auch seinen Wellenvektor verändert, also auch phonen braucht. 
-Das ist in \autoref{fig:ind} zu sehen. 
+Das Bändermodell beschreibt die verschiedenen möglichen Zustände von Elektronen in einem Kristall.
+Genauer gesagt beschreibt es die überlappenden Atomorbitale.
+Ein Band entsteht außerdem durch die periodische Anordnung im Gitter, wodurch sich dieselben Orbitale immer wieder wiederholen.
+In einem Banddiagramm ist auf der $x$-Achse der Wellenvektor bis zur ersten Brillouin-Zone aufgetragen.
+Die $y$-Achse beschreibt die verschiedenen Energien, auf welchen sich die Elektronen aufhalten können.
+Die Fermi-Energie ist die Energie, bis zu welcher die verschiedenen Bänder gefüllt sind.
+Das oberste noch vollständig gefüllte Band wird Valenzband genannt und das erste nicht vollständig gefüllte Leitungsband.
+Bei einem Leiter ist die Fermi-Energie im Leitungsband und somit ist das Leitungsband teilweise gefüllt.
+Bei einem Isolator liegt die Fermi-Energie zwischen Valenz- und Leitungsband, und die Bandlücke, also der Abstand zwischen den beiden Bändern, 
+ist groß, typischerweise $E_\text{G} \ge \SI{4}{eV}$.
+Bei einem Halbleiter ist die Bandlücke dagegen kleiner, typischerweise unter $\SI{3}{eV}$ (z.\,B. GaAs mit $\SI{1.4}{eV}$).
+Somit ist es möglich, dass Elektronen thermisch oder durch Licht vom Valenzband in das Leitungsband angeregt werden.
+Diese Anregung kann direkt oder indirekt sein.
+Bei einem direkten Bandübergang wird das Elektron nur in der Energie verschoben und ändert nicht seinen Wellenvektor, wie in \autoref{fig:dir} zu sehen ist.
+Ein indirekter Bandübergang wird dadurch charakterisiert,
+dass er in einem Bandschema nicht senkrecht ist, sondern das Elektron auch seinen Wellenvektor verändert, also auch ein Phonon benötigt wird.
+Das ist in \autoref{fig:ind} zu sehen.
+Für Diodenlaser werden daher direkte Halbleiter wie GaAs verwendet, da hier die Rekombination ohne Phonon unter Aussendung eines Photons effizient möglich ist.
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}{0.48\textwidth}
+    \includegraphics[width=\textwidth]{content/pics/banduebergang_direkt.png}
+    \caption{Direkter Bandübergang.}
+    \label{fig:dir}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}{0.48\textwidth}
+    \includegraphics[width=\textwidth]{content/pics/banduebergang_indirekt.png}
+    \caption{Indirekter Bandübergang.}
+    \label{fig:ind}
+  \end{subfigure}
+  \caption{Bandschema eines Halbleiters mit direktem und indirektem Bandübergang \cite{dewiki:273089954}.}
+  \label{fig:banduebergang}
+\end{figure}
 
 \subsubsection*{Dotierung und pn-Übergang}
-
-Dotierung bescheibt es ein zweites Element zum Halbleiter hinzuzugeben und somit ein intrinsisches Feld innerhalb des Halbleiters zu erzeugen. 
-Dazu wird die eine Seite n-Dotiert, was bedeutet, dass es mit einem element besetzt wird, welches ein freies Elektron besitzt und somit als Donator dient. 
-Dagegen ist ein p-Dotierter bereicht mit einem element besetzt, welches ein Elektron zu wenig besitzt also genau ein Elektron aufnehmen kann, was auch Loch gennant wird, und somit als Akzepotor fungiert. 
-Anschließend diffundeieren die Elektronen vom n-Dotierten berich in den p-Dotierten Bereicht und die Löcher genau in die andere Richtung, dies ist in \autoref{fig:pn}. 
-Dadurch haben die Atomrümpfe nun jeweils entweder ein Elektron mehr oder weniger als sie Positive Ladungen im Kern haben. 
-Dadurch ensteht innerhalb des Halbleiters eine Raumladungszone mit eingebautem Feld. 
-Durch dieses Feld entsteht eine Sperrichtung innerhalb des halbleiters.
-
-
+Dotierung beschreibt das gezielte Einbringen von Fremdatomen in den Halbleiter, wodurch die Anzahl der freien Ladungsträger erhöht wird.
+Bei der n-Dotierung werden Atome mit einem Valenzelektron mehr eingebracht, welche als Donatoren ein Elektron abgeben.
+Bei der p-Dotierung werden Atome mit einem Valenzelektron weniger eingebracht, welche als Akzeptoren ein Elektron aufnehmen können, wodurch ein sogenanntes Loch entsteht.
+Werden ein n- und ein p-dotierter Bereich zusammengebracht, entsteht ein pn-Übergang.
+Anschließend diffundieren die Elektronen vom n-dotierten Bereich in den p-dotierten Bereich und die Löcher genau in die andere Richtung, dies ist in \autoref{fig:pn} zu sehen.
+Dadurch haben die Atomrümpfe nun jeweils entweder ein Elektron mehr oder weniger, als sie positive Ladungen im Kern haben.
+Dadurch entsteht innerhalb des Halbleiters eine Raumladungszone mit eingebautem Feld.
+Durch dieses Feld entsteht eine Sperrrichtung innerhalb des Halbleiters.
+Wird an die p-Seite eine positive und an die n-Seite eine negative Spannung angelegt, also die Durchlassrichtung, 
+wird die Raumladungszone abgebaut, sodass Elektronen und Löcher in den Übergang injiziert werden und dort unter Aussendung von Photonen rekombinieren.
+In umgekehrter Richtung (Sperrrichtung) vergrößert sich die Raumladungszone und es fließt kein Strom.
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.6\textwidth]{content/pics/pn_uebergang.png}
+  \caption{pn-Übergang im thermischen Gleichgewicht mit Ladungsträgerkonzentration, Ladungsdichte,
+  elektrischem Feld und Potential in der Raumladungszone \cite{dewiki:271854278}.}
+  \label{fig:pn}
+\end{figure}
 \subsection{Laserprinzip}
 \label{sec:laserprinzip}
 
@@ -89,54 +114,143 @@ Oberfläche gestreute Licht zufällig interferiert.
 
 \subsection{Diodenlaser}
 
-Ein Diodenlaser besetht aus einer doppelhetorostrucktur welche aus einer aktiven Schicht zwischen Mantelschichten besteht. 
-Die aktive schicht hält die Ladungsträger fest und bündelt diese zu einem strahl indem der Brechungsindex von dieser zu der Mantelschichten so gewählt ist, 
-dass die Strahlen über totalreflexion wie bei einem Glasfaserkabel im inneren gehalten werden. 
-Am ende des Chips befindet sich an jedem Ende Spiegel, welche auf der einen Seit $100\%$ Reflektiert und auf der anderen Seite der Andere Spiegel $15\%$ Reflektiert. 
+Ein Diodenlaser besteht aus einer Doppelheterostruktur, welche aus einer aktiven Schicht zwischen Mantelschichten besteht. 
+Die aktive Schicht besitzt eine kleinere Bandlücke als die Mantelschichten, wodurch die Ladungsträger in ihr festgehalten werden.
+Zusätzlich hat sie einen höheren Brechungsindex, sodass das Licht wie in einem Glasfaserkabel durch Totalreflexion in ihr geführt wird.
+An beiden Enden des Chips befindet sich jeweils ein Spiegel, wobei der Spiegel auf der einen Seite $100\%$ und der auf der anderen Seite $15\%$ reflektiert.
 Dadurch entsteht der innere Resonator. 
-Dazu ist Relevant, dass diese öffnung sehr klein ist und deswegen der Strahl gebeugt wird, weswegen nach dem Ausgang eine Kollimationslinse nötig ist. \\
+Da die Austrittsöffnung nur wenige Mikrometer groß ist, wird der Strahl stark gebeugt und tritt divergent und elliptisch aus, weshalb eine Kollimationslinse nötig ist. \\
 
-Die Wellenlänge wird durch die Bandlücke der Aktivenschicht bestimmt. 
+Die Wellenlänge wird durch die Bandlücke der aktiven Schicht bestimmt und liegt bei $\lambda \approx \SI{780}{nm}$. 
 Dazu wird die Wellenlänge aber auch durch den Strom und die Temperatur verschoben, wobei die beiden Werte sich auch gegenseitig beeinflussen. 
 Dabei verschieben sich sowohl die Bandlücke als auch die Moden des inneren Resonators, allerdings unterschiedlich schnell.
-Diese änderung ist aber nicht kontinuierlich, da der effekt des Mode-hoppigns auftritt welcher in \autoref{sec:mod} genuaer erkläutert wird. 
-Es ergibt sich für die Temperatur und den Strom die Abhängigkeit wie in \autoref{fig:T/I} zu sehen ist.\\
+Diese Änderung ist aber nicht kontinuierlich, da der Effekt des Mode-Hoppings auftritt, welcher in \autoref{sec:mod} genauer erläutert wird.
+Es ergibt sich für die Temperatur und den Strom die Abhängigkeit, wie sie in \autoref{fig:T/I} zu sehen ist.\\
 
-Aus der Beschriebenen Linse kommt aber immer noch eine größere Bandbreite an Frequenzen durch. 
-Um diese zu Filtern und nur die gewollte Wellenlänge zu verstärken, dies geschieht über ein Gitter in Littrow-Anordnung, 
-welches zusammen mit der Rückseite des Chips den äußeren Resonator bildet. 
-Diese beinhaltet eine Reflexionsgitter, welches schräg hinter die Linse platziert wird. 
-Es wird so ausgerechnet, dass die erste Beugungsordnung genau zurrückreflektiert wird, wobei dies nur für genau eine Wellelänge nach 
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}{0.48\textwidth}
+    \includegraphics[width=\textwidth]{content/pics/wellenlaenge_strom.png}
+    \caption{Abhängigkeit vom Strom bei $T = \SI{22.5}{\celsius}$.}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}{0.48\textwidth}
+    \includegraphics[width=\textwidth]{content/pics/wellenlaenge_temperatur.png}
+    \caption{Abhängigkeit von der Temperatur bei $I = \SI{93}{\milli\ampere}$.}
+  \end{subfigure}
+  \caption{Wellenlänge des Diodenlasers in Abhängigkeit von Strom und Temperatur mit den
+  Moden des inneren Resonators als Geraden \cite{teachspin}.}
+  \label{fig:T/I}
+\end{figure}
+
+Die Diode emittiert jedoch noch ein relativ breites Spektrum mit einer Linienbreite von etwa 
+$\SI{50}{\mega\hertz}$ und ist empfindlich gegenüber Rückreflexen \cite{teachspin}.
+Um nur die gewünschte Wellenlänge zu verstärken, 
+wird ein Reflexionsgitter in Littrow-Anordnung schräg hinter der Linse platziert, welches zusammen mit der Rückseite des Chips den äußeren Resonator bildet.
+Das Gitter wird so ausgerichtet, dass die erste Beugungsordnung genau zurückreflektiert wird, wobei dies nur für genau eine Wellenlänge nach
 \begin{equation}
   \lambda = 2 d \sin(\theta)
 \end{equation}
-gilt. 
-Somit wird nur diese Wellenlänge zurrück in den Chip gespeist und dort bevorzugt vertsärkt. 
-Die 0. Ordnung ist der einfache Spiegelreflex welcher einfach der Nutzstrahl ist der als Laser anschließend genutzt wird. 
-Die Wellenlänge wird druch den eingestellten Winkel gewählt. \\
+mit der Gitterkonstante $d$ und dem Gitterwinkel $\theta$ gilt.
+Somit wird nur diese Wellenlänge zurück in den Chip gespeist und dort bevorzugt verstärkt.
+Die 0. Ordnung ist der einfache Spiegelreflex, welcher der Nutzstrahl ist, der anschließend als Laser genutzt wird.
+Die Wellenlänge wird durch den eingestellten Winkel gewählt und kann über einen Piezo, welcher das Gitter verschiebt, fein durchgestimmt werden \cite{teachspin}.
 
-\subsection{Mode Hopping}
+\subsection{Modensprünge}
 \label{sec:mod}
 
+Welche Frequenz letztendlich vom Laser emittiert wird, hängt von vier verschiedenen Faktoren ab, welche in \autoref{fig:gain} dargestellt sind.
+Das oberste Gewinnprofil ist durch das Medium und dessen Bandlücke gegeben, wobei diese Bandbreite im Gegensatz zu den anderen Gewinnen äußerst groß ist.
+Als Nächstes folgt der interne Resonator, welcher die schon kleinere Bandbreite aus sich wiederholenden Gewinnen mit einer Wiederholrate von $\SI{60}{GHz}$ erzeugt.
+Darunter ist der Filter des Gitterprofils, welcher nur eine geringe Bandbreite rund um die gewünschte Wellenlänge zulässt.
+Der externe Resonator erzeugt einen sehr engen Kamm mit einer Wiederholrate von $\SI{10}{GHz}$.
+Die dann emittierte Mode des Lasers ist diejenige, bei welcher die Beiträge dieser Gewinne am größten sind.
 
 
-\subsection{Error Calculation}
-% Error Calculation
-The error calculation in this protocoll is being done using the gaussian error propagation
-\begin{equation}
-    \sigma_f = \sqrt{\left( \frac{\partial f}{\partial x_1} \sigma_{x_1} \right)^2 + \left( \frac{\partial f}{\partial x_2} \sigma_{x_2} \right)^2 + ...} \, ,
-\end{equation}
-as well as the formulas 
-\begin{equation}
-    \overline{x} = \frac{1}{n} \sum^n_{i=1}x_i \, ,
-    \label{eq:mittelwert}
-\end{equation}
-for the mean and 
-\begin{equation}
-    \sigma_{\overline{x}} = \frac{\sigma_x}{\sqrt{n}} = \sqrt{\frac{1}{n(n-1)}  \sum^n_{i=1} \left( x_i - \overline{x}\right)^2 } \, ,
-    \label{eq:abweichung}
-\end{equation}
-for the standard deviation. 
-To simplify these calculations, the Python-package \textit{uncertainties}~\cite{uncertainties} is being used. 
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.7\textwidth]{content/pics/gain_profil.png}
+  \caption{Gewinnprofile von Medium, innerem Resonator, Gitter und äußerem Resonator in
+  Abhängigkeit von der Wellenlänge \cite{teachspin}.}
+  \label{fig:gain}
+\end{figure}
+
+Wenn nun also der Gitterwinkel verschoben wird, bewegt sich die von ihm abgebildete Wellenlänge nach links oder nach rechts.
+Somit ändert sich die Wellenlänge zunächst in kleinen Sprüngen wegen des externen Resonators und dann nach einer größeren Änderung in
+großen Sprüngen wegen des internen Resonators, dies ist in \autoref{fig:mod_sprung} zu sehen.
+Diese Sprünge sind auch bei der Änderung der Temperatur und des Stroms in \autoref{fig:T/I} zu sehen.
+Um einen größeren Frequenzbereich ohne Modensprünge abzufahren, können Strom und Piezo gleichzeitig verändert werden, 
+sodass sich innere und äußere Moden gemeinsam verschieben \cite{teachspin}.
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.9\textwidth]{content/pics/mode_hop.png}
+  \caption{Gewinn von Gitter und äußerem Resonator sowie innerem Resonator bei Verschiebung des
+  Gitters, wobei (a) bis (d) die Modensprünge zeigen \cite{teachspin}.}
+  \label{fig:mod_sprung}
+\end{figure}
+\subsection{Rubidium}
+\label{sec:rubidium}
+
+Rubidium ist ein Alkalimetall und besitzt somit nur ein einzelnes Valenzelektron, wodurch
+das Spektrum ähnlich einfach wie beim Wasserstoff ist \cite{teachspin}. In der Zelle
+befinden sich die beiden Isotope $^{85}$Rb mit einem Anteil von $\SI{72}{\percent}$ und
+$^{87}$Rb mit $\SI{28}{\percent}$ \cite{anleitungV60}. Untersucht wird der Übergang
+$5S_{1/2} \to 5P_{3/2}$ bei $\lambda \approx \SI{780}{\nano\metre}$.
+Somit ergeben sich vier Übergänge, welche nach steigender
+Frequenz mit 87b, 85b, 85a und 87a bezeichnet werden und in \autoref{fig:termschema}
+dargestellt sind.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.6\textwidth]{content/pics/termschema.png}
+  \caption{Termschema der D2-Linie von $^{85}$Rb und $^{87}$Rb mit Hyperfeinstruktur
+  \cite{teachspin}.}
+  \label{fig:termschema}
+\end{figure}
+
+\subsection{Absorptionsspektroskopie}
+\label{sec:absorption}
+
+Bei der Absorptionsspektroskopie wird der Laser durch die Rubidium-Zelle geleitet und die
+transmittierte Intensität in Abhängigkeit von der Frequenz gemessen. Trifft die Frequenz
+einen der Übergänge, absorbieren die Atome das Licht und es entsteht ein Einbruch in der
+Intensität.
+
+Da sich die Atome im Gas mit unterschiedlichen Geschwindigkeiten bewegen, sieht jedes
+Atom durch den Dopplereffekt eine leicht verschobene Frequenz. Die Linien werden dadurch
+zu einem Gaußprofil mit einer Breite von etwa $\SI{0.5}{\giga\hertz}$ verbreitert
+\cite{demtroeder2018}. Da dies größer als die Aufspaltung des angeregten Zustands, aber
+kleiner als die des Grundzustands ist, sind im Spektrum genau vier gaußförmige Einbrüche
+zu sehen.
+
+Die Fläche eines Einbruchs ist proportional zur Anzahl der absorbierenden Atome. Werden
+die beiden Einbrüche eines Isotops zusammengefasst, entspricht das Verhältnis der Flächen
+somit dem Verhältnis der Isotopenanteile.
+
+Ist die Intensität des Lasers zu hoch, wird die Absorption gesättigt und die Einbrüche
+werden flacher. Deshalb wird der Strahl vor der Zelle mit einem ND-Filter abgeschwächt
+\cite{teachspin}.
+
+
+
+% \subsection{Error Calculation}
+% % Error Calculation
+% The error calculation in this protocoll is being done using the gaussian error propagation
+% \begin{equation}
+%     \sigma_f = \sqrt{\left( \frac{\partial f}{\partial x_1} \sigma_{x_1} \right)^2 + \left( \frac{\partial f}{\partial x_2} \sigma_{x_2} \right)^2 + ...} \, ,
+% \end{equation}
+% as well as the formulas 
+% \begin{equation}
+%     \overline{x} = \frac{1}{n} \sum^n_{i=1}x_i \, ,
+%     \label{eq:mittelwert}
+% \end{equation}
+% for the mean and 
+% \begin{equation}
+%     \sigma_{\overline{x}} = \frac{\sigma_x}{\sqrt{n}} = \sqrt{\frac{1}{n(n-1)}  \sum^n_{i=1} \left( x_i - \overline{x}\right)^2 } \, ,
+%     \label{eq:abweichung}
+% \end{equation}
+% for the standard deviation. 
+% To simplify these calculations, the Python-package \textit{uncertainties}~\cite{uncertainties} is being used. 
 
 \clearpage
+
